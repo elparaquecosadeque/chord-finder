@@ -26,4 +26,20 @@ describe('ChordFinderComponent', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Buscador de acordes');
   });
+
+  it('hides the explain button unless explainable', async () => {
+    expect(fixture.nativeElement.querySelector('.explain-toggle')).toBeNull();
+  });
+
+  it('emits the canonical chord name from the explain button', async () => {
+    const emitted: string[] = [];
+    component.explain.subscribe((name) => emitted.push(name));
+    fixture.componentRef.setInput('explainable', true);
+    component.query.set('Am7');
+    await fixture.whenStable();
+
+    fixture.nativeElement.querySelector('.explain-toggle').click();
+
+    expect(emitted).toEqual(['Am7']);
+  });
 });

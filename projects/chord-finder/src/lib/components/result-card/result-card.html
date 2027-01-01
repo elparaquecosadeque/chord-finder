@@ -2,7 +2,18 @@
   <header class="result-header">
     <div>
       <div class="result-title">
-        <h2>{{ result().displayName }}</h2>
+        <div class="title-name">
+          <h2>{{ result().displayName }}</h2>
+          @if (explainable() && canonicalName(); as name) {
+            <button
+              type="button"
+              class="explain-toggle"
+              [attr.aria-label]="text().explainChord + ' — ' + result().displayName"
+              [title]="text().explainChord"
+              (click)="explain.emit(name)"
+            >?</button>
+          }
+        </div>
         @if (!catalogOpen() && !result().error && catalog().length > 0) {
           <button type="button" class="catalog-toggle" (click)="toggleCatalog.emit()">
             {{ text().changeQuality }}

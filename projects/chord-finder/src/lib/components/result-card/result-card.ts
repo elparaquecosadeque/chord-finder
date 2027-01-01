@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import type { ChordFinderCopy } from '../../chord-finder';
 import { ChordSearchResult, ChordsDbChord, ChordsDbPosition } from '../../models/chord.model';
+import { formatChordName } from '../../services/chord.service';
 import { ChordDiagram } from '../chord-diagram/chord-diagram';
 
 // One result card: the normal diagram + position stepper, or — while catalogOpen —
@@ -26,12 +27,21 @@ export class ResultCard {
   readonly previewName = input('');
   readonly previewIsFavorite = input(false);
   readonly showNotes = input(false);
+  readonly explainable = input(false);
 
   readonly positionChange = output<string | number>();
   readonly toggleCatalog = output<void>();
   readonly stepCatalog = output<number>();
   readonly applyCatalog = output<void>();
   readonly toggleFavorite = output<void>();
+  readonly explain = output<string>();
+
+  // The chords-db-normalized name ("CΔ" → "Cmaj7"), so the host's explainer
+  // gets the canonical spelling rather than whatever alias was typed.
+  readonly canonicalName = computed(() => {
+    const { root, chord } = this.result();
+    return root && chord ? formatChordName(root, chord.suffix) : null;
+  });
 
   // What was typed, minus a drawn-shape suffix ("Em[xx200x]" → "Em").
   readonly typedName = computed(() => this.result().raw.replace(/\[[^\]]*\]$/, ''));

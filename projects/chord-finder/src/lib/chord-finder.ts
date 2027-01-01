@@ -9,6 +9,7 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -75,6 +76,7 @@ export interface ChordFinderCopy {
   resultsLabel: string;
   chord: string;
   normalizedAs: string;
+  explainChord: string;
   position: string;
   of: string;
   previousPosition: string;
@@ -115,6 +117,7 @@ const COPY: Record<Language, ChordFinderCopy> = {
     resultsLabel: 'Chord results',
     chord: 'Chord',
     normalizedAs: 'Normalized as',
+    explainChord: 'How is this chord built?',
     position: 'Position',
     of: 'of',
     previousPosition: 'Previous position',
@@ -154,6 +157,7 @@ const COPY: Record<Language, ChordFinderCopy> = {
     resultsLabel: 'Resultados de acordes',
     chord: 'Acorde',
     normalizedAs: 'Normalizado como',
+    explainChord: '¿Cómo se forma este acorde?',
     position: 'Posición',
     of: 'de',
     previousPosition: 'Posición anterior',
@@ -195,6 +199,10 @@ export class ChordFinderComponent {
   readonly compact = input(false, { transform: booleanAttribute });
   // Two-way bindable so a host can restore and persist what was typed.
   readonly query = model('C');
+  // Opt-in "?" on each result card. The library only reports which chord was
+  // asked about (canonical name); explaining it is up to the host.
+  readonly explainable = input(false, { transform: booleanAttribute });
+  readonly explain = output<string>();
   // Compact mode: minimum diagram width; the grid fits as many columns as it can.
   readonly compactSize = signal(loadCompactSize());
   readonly compactSizeMin = COMPACT_SIZE_MIN;

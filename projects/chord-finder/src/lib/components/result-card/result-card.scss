@@ -14,6 +14,36 @@
   box-shadow: 0 0 22px color-mix(in srgb, var(--_chords-danger) 35%, transparent);
 }
 
+.title-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.explain-toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--_chords-primary);
+  background: transparent;
+  border: 1px solid var(--_chords-border);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.explain-toggle:hover {
+  background: color-mix(in srgb, var(--_chords-primary) 14%, transparent);
+}
+
+.explain-toggle:focus-visible {
+  outline: 2px solid var(--_chords-primary);
+  outline-offset: 2px;
+}
+
 .result-header {
   display: grid;
   gap: 12px;
